@@ -59,6 +59,7 @@ class Aplicacion(Adw.Application):
         self.bandeja = None
         self.vigilante = None
         self._sonadas = set()  # copias cuyo final ya se ha avisado con sonido
+        self._saliendo = False
 
     # ------------------------------------------------------------------
     def do_startup(self):
@@ -349,6 +350,9 @@ class Aplicacion(Adw.Application):
 
     # ------------------------------------------------------------------
     def salir(self, *_args):
+        if self._saliendo:
+            return False
+        self._saliendo = True
         log.info("Saliendo: se pausan las copias en curso")
         try:
             if self.vigilante is not None:
@@ -359,6 +363,7 @@ class Aplicacion(Adw.Application):
                 self.ipc.cerrar()
             if self.bandeja is not None:
                 self.bandeja.destruir()
+                self.bandeja = None
             if self.store is not None:
                 self.store.cerrar()
         finally:
