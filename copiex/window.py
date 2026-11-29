@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from gi.repository import Adw, Gio, GLib, Gtk, Pango
+from gi.repository import Adw, Gio, Gtk, Pango
 
 from .engine import texto_espera
 from .menu import formato, texto
