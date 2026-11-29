@@ -193,7 +193,7 @@ class VentanaCopias(Adw.ApplicationWindow):
             orientation=Gtk.Orientation.VERTICAL, spacing=1
         )
         if varios:
-            for destino in op.destinos:
+            for _ in op.destinos:
                 linea = Gtk.Label(xalign=0, css_classes=["caption", "dim-label"])
                 linea.set_ellipsize(Pango.EllipsizeMode.MIDDLE)
                 caja_destinos.append(linea)
